@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vetbenefitsplaybook.com/sitemap.xml
