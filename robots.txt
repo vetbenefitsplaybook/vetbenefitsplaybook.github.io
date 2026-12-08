@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://vetbenefitsplaybook.com/sitemap.xml
+Sitemap: https://vetbenefitsplaybook.com/checker/sitemap.xml
