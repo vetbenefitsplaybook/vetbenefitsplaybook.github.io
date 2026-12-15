@@ -98,5 +98,32 @@
   <p>&copy; 2026 Vet Benefits Playbook</p>
  </div>
 </footer>
+<script async src="https://gumroad.com/js/gumroad.js"></script>
+<script>
+// gumroad.js follows wanted=true links off-site. Open that same URL in its overlay.
+document.addEventListener("click", function (event) {
+  var link = event.target && event.target.closest && event.target.closest("a");
+  if (!link || !link.href) return;
+  var url;
+  try { url = new URL(link.href); } catch (e) { return; }
+  if (!/(^|\.)gumroad\.com$/i.test(url.hostname) || !url.pathname.startsWith("/l/")) return;
+  if (url.searchParams.get("wanted") !== "true") return;
+  var iframe = null;
+  var hosts = document.querySelectorAll("body > div");
+  for (var i = 0; i < hosts.length; i++) {
+    if (!hosts[i].shadowRoot) continue;
+    iframe = hosts[i].shadowRoot.querySelector("iframe");
+    if (iframe) break;
+  }
+  if (!iframe) return;
+  event.preventDefault();
+  url.searchParams.set("overlay", "true");
+  iframe.src = url.toString();
+  var backdrop = iframe.parentElement && iframe.parentElement.parentElement;
+  if (backdrop) backdrop.style.display = "";
+  if (!iframe.style.height) iframe.style.height = "1600px";
+  document.body.style.overflow = "hidden";
+}, true);
+</script>
 <script data-goatcounter="https://vetbenefitsplaybook.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
 </html>
