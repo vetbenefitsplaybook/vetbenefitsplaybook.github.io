@@ -33,7 +33,7 @@
   <div class="ctas">
    <a class="btn gold" href="https://vetbenefitsplaybook.gumroad.com/l/yvewf?referrer=https%3A%2F%2Fvetbenefitsplaybook.com" rel="noopener" data-goatcounter-click="gumroad-yvewf">Get the Playbook ($9.99)</a>
    <a class="btn ghost" href="/checker/states/">Add your state's checklist</a>
-   <a class="btn ghost" href="https://vetbenefitsplaybook.gumroad.com/l/disabled-veteran-benefits-by-state?referrer=https%3A%2F%2Fvetbenefitsplaybook.com" rel="noopener" data-goatcounter-click="gumroad-disabled-veteran-benefits-by-state">Playbook + all 50 checklists ($19.99)</a>
+   <a class="btn ghost" href="https://vetbenefitsplaybook.gumroad.com/l/disabled-veteran-benefits-by-state?referrer=https%3A%2F%2Fvetbenefitsplaybook.com" rel="noopener" data-gumroad-ignore="true" data-goatcounter-click="gumroad-disabled-veteran-benefits-by-state">Playbook + all 50 checklists ($19.99)</a>
    <a class="btn ghost" href="/checker/">Find my benefits (free checker)</a>
   </div>
  </div>
@@ -69,7 +69,7 @@
   <h2 id="bd">Playbook + all 50 state checklists</h2>
   <p>The 100% P&amp;T Benefits Playbook and a 2-page checklist for each state, in one purchase. $19.99, or $14.99 with code HOLIDAY25 through Dec 31.</p>
   <p class="price">$19.99</p>
-  <a class="btn" href="https://vetbenefitsplaybook.gumroad.com/l/disabled-veteran-benefits-by-state?referrer=https%3A%2F%2Fvetbenefitsplaybook.com" rel="noopener" data-goatcounter-click="gumroad-disabled-veteran-benefits-by-state">Get the bundle</a>
+  <a class="btn" href="https://vetbenefitsplaybook.gumroad.com/l/disabled-veteran-benefits-by-state?referrer=https%3A%2F%2Fvetbenefitsplaybook.com" rel="noopener" data-gumroad-ignore="true" data-goatcounter-click="gumroad-disabled-veteran-benefits-by-state">Get the bundle</a>
  </section>
 
  <section class="card" aria-labelledby="yt">
@@ -103,10 +103,11 @@
 // gumroad.js follows wanted=true links off-site. Open that same URL in its overlay.
 document.addEventListener("click", function (event) {
   var link = event.target && event.target.closest && event.target.closest("a");
-  if (!link || !link.href) return;
+  if (!link || !link.href || link.closest("[data-gumroad-ignore='true']")) return;
   var url;
   try { url = new URL(link.href); } catch (e) { return; }
   if (!/(^|\.)gumroad\.com$/i.test(url.hostname) || !url.pathname.startsWith("/l/")) return;
+  if (/\/(?:disabled-veteran-benefits-by-state|vjdnui)(?:\/|$)/.test(url.pathname)) return;
   if (url.searchParams.get("wanted") !== "true") return;
   var iframe = null;
   var hosts = document.querySelectorAll("body > div");
